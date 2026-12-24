@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Digi Order crée des sites vitrines modernes et professionnels pour les entreprises.">
+<titre>Ordre Digi | Création de sites vitrines</title>
+
+<style>
+:root {
+  --violet : #7943d5 ;
+  --violet-dark: #35205b;
+  --violet-light: #eee6ff;
+  --text: #261c38;
+  --muted: #746b83;
+  --white: #ffffff;
+}
+
+* {
+  marge : 0 ;
+  marge intérieure : 0 ;
+  box-sizing: border-box;
+  comportement de défilement : fluide ;
+}
+
+corps {
+  Police de caractères : Arial, sans-serif ;
+  couleur : var(--texte);
+  arrière-plan : #fbfaff ;
+}
+
+un { text-decoration: aucune; }
+
+en-tête {
+  position : collant ;
+  haut : 0 ;
+  z-index : 100 ;
+  arrière-plan : blanc ;
+  marge intérieure : 18 px 7 % ;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  ombre portée : 0 3px 20px #24133d10 ;
+}
+
+.logo {
+  taille de police : 25 px ;
+  font-weight: 900;
+  couleur : var(--violet);
+  Espacement des lettres : -1px ;
+}
+
+nav {
+  display: flex;
+  écart : 22 px ;
+  align-items: center;
+}
+
+navigation à {
+  couleur : var(--texte);
+  taille de police : 14 px ;
+  font-weight: bold;
+}
+
+nav a:hover { couleur: var(--violet); }
+
+.hero {
+  marge intérieure : 110 px 7 % ;
+  text-align: center;
+  background: linear-gradient(135deg,#eee5ff,#fff,#e7dcff);
+}
+
+.tag {
+  affichage : bloc en ligne ;
+  arrière-plan : blanc ;
+  couleur : var(--violet);
+  bordure : 1px solide #e0d0ff ;
+  marge intérieure : 9 px 16 px ;
+  border-radius: 30px;
+  taille de police : 13 px ;
+  font-weight: bold;
+  marge inférieure : 25 px ;
+}
+
+.hero h1 {
+  font-size: clamp(38px,7vw,68px);
+  hauteur de ligne : 1,12 ;
+  marge inférieure : 24 px ;
+}
+
+.hero h1 span { couleur : var(--violet); }
+
+.hero p {
+  largeur maximale : 680 px ;
+  marge : automatique ;
+  couleur : var(--muted) ;
+  hauteur de ligne : 1,8 ;
+  taille de police : 18 px ;
+}
+
+.btn {
+  affichage : bloc en ligne ;
+  marge intérieure : 16 px 25 px ;
+  arrière-plan : var(--violet);
+  couleur : blanc ;
+  border-radius: 12px;
+  font-weight: bold;
+  marge : 25px 5px 0 ;
+  transition : 0,2 s ;
+  bordure : 1px solide var(--violet);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  arrière-plan : #6030b4 ;
+}
+
+.btn-white {
+  arrière-plan : blanc ;
+  couleur : var(--violet);
+}
+
+section {
+  marge intérieure : 80 px 7 % ;
+  text-align: center;
+}
+
+.section-title {
+  taille de police : 36 px ;
+  marge inférieure : 15 px ;
+}
+
+.subtitle {
+  couleur : var(--muted) ;
+  largeur maximale : 650 px ;
+  marge : 0 auto 42px ;
+  hauteur de ligne : 1,8 ;
+}
+
+.services-grid,
+.portfolio-grid,
+.steps-grid {
+  affichage : grille ;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  écart : 23 px ;
+}
+
+.card {
+  arrière-plan : blanc ;
+  bordure : 1px solide #eee8f8;
+  border-radius: 20px;
+  marge intérieure : 30 px 24 px ;
+  ombre portée : 0 6px 25px #2b174008 ;
+  text-align: left;
+  transition : 0,2 s ;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  ombre portée : 0 12px 30px #2b174015 ;
+}
+
+.emoji {
+  taille de police : 40 px ;
+  marge inférieure : 17 px ;
+}
+
+.card h3 {
+  couleur : var(--violet);
+  marge inférieure : 12px ;
+  taille de police : 20 px ;
+}
+
+.card p {
+  couleur : var(--muted) ;
+  hauteur de ligne : 1,7 ;
+  taille de police : 15 px ;
+}
+
+.about {
+  arrière-plan : var(--violet-light);
+}
+
+.about-content {
+  largeur maximale : 760 px ;
+  marge : automatique ;
+}
+
+.about-content p {
+  couleur : #5f536f ;
+  hauteur de ligne : 1,9 ;
+  taille de police : 17 px ;
+}
+
+.portfolio-card {
+  arrière-plan : blanc ;
+  border-radius: 20px;
+  overflow: hidden;
+  text-align: left;
+  ombre portée : 0 6px 25px #2b174010 ;
+  bordure : 1px solide #eee8f8;
+}
+
+.portfolio-visual {
+  Hauteur minimale : 175 px ;
+  affichage : grille ;
+  place-items: centre;
+  taille de police : 65 px ;
+}
+
+.restaurant { background: linear-gradient(135deg,#f9e6d5,#eec6a6); }
+.coiffure { background: linear-gradient(135deg,#29252f,#806d8e); }
+.batiment { background: linear-gradient(135deg,#dceaff,#9dbce8); }
+
+.portfolio-info { padding: 24px; }
+
+.portfolio-info h3 {
+  marge inférieure : 10px ;
+  couleur : var(--violet);
+}
+
+.portfolio-info p {
+  couleur : var(--muted) ;
+  taille de police : 14 px ;
+  hauteur de ligne : 1,7 ;
+}
+
+.demo {
+  affichage : bloc en ligne ;
+  marge supérieure : 15px ;
+  arrière-plan : var(--violet-light);
+  couleur : var(--violet);
+  border-radius: 7px;
+  marge intérieure : 7px 10px ;
+  taille de police : 11 px ;
+  font-weight: bold;
+}
+
+.steps {
+  arrière-plan : #f6f2ff ;
+}
+
+.step {
+  arrière-plan : blanc ;
+  border-radius: 18px;
+  marge intérieure : 28 px 20 px ;
+}
+
+.number {
+  affichage : grille ;
+  place-items: centre;
+  arrière-plan : var(--violet-light);
+  couleur : var(--violet);
+  hauteur : 48 px ;
+  largeur : 48 px ;
+  marge : 0 auto 17px ;
+  border-radius: 50%;
+  font-weight: bold;
+  taille de police : 22 px ;
+}
+
+.step h3 { margin-bottom: 10px; }
+
+.step p {
+  couleur : var(--muted) ;
+  hauteur de ligne : 1,7 ;
+  taille de police : 14 px ;
+}
+
+.contact {
+  background: linear-gradient(135deg,#7943d5,#48277e);
+  couleur : blanc ;
+}
+
+.contact .subtitle { couleur : #e6dafa; }
+
+.contact .btn {
+  arrière-plan : blanc ;
+  couleur : var(--violet);
+  couleur de bordure : blanche ;
+}
+
+.contact .btn-outline {
+  arrière-plan : transparent ;
+  couleur : blanc ;
+}
+
+.contact-form {
+  largeur maximale : 600 px ;
+  marge : 35px auto 0 ;
+  arrière-plan : blanc ;
+  marge intérieure : 28 px ;
+  border-radius: 20px;
+  text-align: left;
+}
+
+.contact-form label {
+  affichage : bloc ;
+  couleur : var(--texte);
+  font-weight: bold;
+  marge : 16px 0 8px ;
+  taille de police : 14 px ;
+}
+
+.contact-form input,
+Zone de texte du formulaire de contact,
+.contact-form select {
+  largeur : 100 % ;
+  marge intérieure : 14 px ;
+  bordure : 1px solide #e1d9ed ;
+  border-radius: 9px;
+  police : héritée ;
+  arrière-plan : #fcfaff ;
+  couleur : var(--texte);
+}
+
+.contact-form textarea {
+  Hauteur minimale : 110 px ;
+  redimensionner : vertical ;
+}
+
+.contact-form button {
+  largeur : 100 % ;
+  bordure : 0 ;
+  curseur : pointeur ;
+  taille de police : 16 px ;
+}
+
+pied de page {
+  arrière-plan : #21143d ;
+  couleur : #d9c9ef ;
+  marge intérieure : 35 px 7 % ;
+  text-align: center;
+  hauteur de ligne : 2 ;
+  taille de police : 14 px ;
+}
+
+pied de page .logo { couleur : blanc ; }
+
+@media(max-width:700px) {
+  en-tête {
+    flex-direction : colonne ;
+    écart : 15 px ;
+    marge intérieure : 16 px 4 % ;
+  }
+
+  nav {
+    écart : 13 px ;
+    flex-wrap : envelopper ;
+    justify-content: center;
+  }
+
+  nav a { font-size: 12px; }
+
+  .hero { padding: 80px 6%; }
+  section { padding: 65px 6%; }
+  .section-title { font-size: 30px; }
+  .contact-form { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">COMMANDE DIGI.</div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#services">Services</a>
+    <a href="#portfolio">Réalisations</a>
+    <a href="#agence">Agence</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- ACCUEIL -->
+
+<section class="hero" id="accueil">
+  <div class="tag">CRÉATION DE SITES VITRINES</div>
+
+  <h1>
+    Votre entreprise.<br>
+    <span>Notre expertise numérique.</span>
+  </h1>
+
+  <p>
+    Nous créons des sites internet modernes et professionnels
+    pour donner à votre entreprise une présence en ligne
+    à la hauteur de vos ambitions.
+  </p>
+
+  <a href="#contact" class="btn">Parler de mon projet →</a>
+  <a href="#portfolio" class="btn btn-white">Découvrez nos exemples</a>
+</section>
+
+<!-- SERVICES -->
+
+<section id="services">
+  <h2 class="section-title">Nos services</h2>
+  <p class="subtitle">
+    Tout ce qu'il faut pour présenter votre entreprise
+    efficacement sur Internet
+  </p>
+
+  <div class="services-grid">
+
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Vitrine du site</h3>
+      <p>Présentez votre entreprise, votre activité et vos prestations avec un site professionnel.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📱</div>
+      <h3>Adapté aux mobiles</h3>
+      <p>Votre site sera conçu pour être agréable à consulter sur téléphone, tablette et ordinateur.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🎨</div>
+      <h3>Design personnalisé</h3>
+      <p>Une présentation adaptée à votre identité et à l'image de votre entreprise.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📩</div>
+      <h3>Contact simplifié</h3>
+      <p>Des boutons pour permettre à vos visiteurs de vous contacter facilement.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+
+<section id="portfolio" style="background:#f5f1ff">
+  <h2 class="section-title">Nos réalisations</h2>
+  <p class="subtitle">
+    Découvrez des exemples de projets que Digi Order
+    peut concevoir pour différents secteurs d'activité.
+  </p>
+
+  <div class="portfolio-grid">
+
+    <div class="portfolio-card">
+      <div class="portfolio-visual restaurant">🍽️</div>
+      <div class="portfolio-info">
+        <h3>Restaurant</h3>
+        <p>
+          Un site chaleureux pour présenter un restaurant,
+          sa carte, ses spécialités et ses coordonnées.
+        </p>
+        <span class="demo">PROJET DE DÉMONSTRATION</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-visual coiffure">💈</div>
+      <div class="portfolio-info">
+        <h3>Salon de coiffure</h3>
+        <p>
+          Un site moderne pour présenter les prestations,
+          les tarifs et les horaires d'un salon.
+        </p>
+        <span class="demo">PROJET DE DÉMONSTRATION</span>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <div class="portfolio-visual bâtiment">🏗️</div>
+      <div class="portfolio-info">
+        <h3>Entreprise de bâtiment</h3>
+        <p>
+          Une vitrine professionnelle pour présenter
+          les services et faciliter les demandes de devis.
+        </p>
+        <span class="demo">PROJET DE DÉMONSTRATION</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AGENCE -->
+
+<section class="about" id="agence">
+  <div class="about-content">
+    <h2 class="section-title">À propos de Digi Order</h2>
+    <p>
+      Digi Order est une agence spécialisée dans la création
+      de sites vitrines pour les entreprises et les professionnels.
+      <br><br>
+      Notre objectif est simple : aider les entreprises à
+      développer leur présence sur Internet grâce à des sites
+      modernes, élégants et faciles à utiliser.
+      <br><br>
+      Chaque projet mérite une attention particulière.
+    </p>
+  </div>
+</section>
+
+<!-- ETAPES -->
+
+<section class="steps">
+  <h2 class="section-title">Comment ça marche ?</h2>
+  <p class="subtitle">
+    La création de votre site en trois grandes étapes.
+  </p>
+
+  <div class="steps-grid">
+
+    <div class="step">
+      <div class="number">1</div>
+      <h3>Échange</h3>
+      <p>Vous nous expliquez votre entreprise et vos besoins.</p>
+    </div>
+
+    <div class="step">
+      <div class="number">2</div>
+      <h3>Conception</h3>
+      <p>Nous préparons une proposition de site adaptée à votre activité.</p>
+    </div>
+
+    <div class="step">
+      <div class="number">3</div>
+      <h3>Mise en ligne</h3>
+      <p>Après validation et finalisation, votre site peut être publié.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Parlons de votre projet !</h2>
+
+  <p class="subtitle">
+    Vous souhaitez créer un site vitrine pour votre entreprise ?
+    Contactez Digi Order pour discuter de votre projet.
+  </p>
+
+  <a class="btn"
+    href="https://wa.me/33751213721?text=Bonjour%20Digi%20Order%2C%20je%20souhaite%20discuter%20de%20la%20creation%20d'un%20site%20vitrine."
+    target="_blank" rel="noopener">
+    WhatsApp
+  </a>
+
+  <a class="btn btn-outline"
+    href="sms:+33751213721?body=Bonjour%20Digi%20Order%2C%20je%20souhaite%20discuter%20de%20la%20creation%20d'un%20site%20vitrine.">
+    Envoyer un SMS
+  </a>
+
+  <!-- FORMULAIRE -->
+
+  <form class="contact-form" id="devis-form">
+    <h3 style="color:#35205b;text-align:center">
+      Demander un devis
+    </h3>
+
+    <label for="nom">Votre nom</label>
+    <input id="nom" name="nom" obligatoire placeholder="Votre nom">
+
+    <label for="entreprise">Nom de votre entreprise</label>
+    <input id="entreprise" name="entreprise" placeholder="Votre entreprise">
+
+    <label for="email">Votre adresse e-mail</label>
+    <input id="email" name="email" type="email" required placeholder="exemple@email.com">
+
+    <label for="projet">Votre projet</label>
+    <select id="projet" name="projet" required>
+      <option value="">Choisissez votre activité</option>
+      <option>Restaurant</option>
+      <option>Commerce</option>
+      <option>Salon de coiffure</option>
+      <option>Artisan / BTP</option>
+      <option>Autre activité</option>
+    </select>
+
+    <label for="message">D écrivez votre projet</label>
+    <textarea id="message" name="message" requirejs placeholder="Expliquez-nous votre besoin..."></textarea>
+
+    <button class="btn" type="submit">
+      Envoyer ma demande
+    </button>
+
+    <p style="font-size:12px;color:#746b83;margin-top:12px">
+      Le formulaire prépare un message WhatsApp.
+      Vérifiez les informations avant de l'envoyer.
+    </p>
+  </form>
+</section>
+
+<footer>
+  <div class="logo">COMMANDE DIGI.</div>
+  Création de sites vitrines professionnels.
+  <br>
+  Contact : WhatsApp et SMS
+  <br>
+  © 2026 Commande Digi. Tous droits réservés.
+</footer>
+
+<script>
+document.getElementById("devis-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const nom = document.getElementById("nom").value;
+  const entreprise = document.getElementById("entreprise").value;
+  const email = document.getElementById("email").value;
+  const projet = document.getElementById("projet").value;
+  const message = document.getElementById("message").value;
+
+  const texte =
+    "Bonjour Digi Order ! Je souhaite demander un devis.%0A%0A" +
+    "Nom : " + encodeURIComponent(nom) + "%0A" +
+    "Entreprise : " + encodeURIComponent(entreprise) + "%0A" +
+    "Courriel : " + encodeURIComponent(email) + "%0A" +
+    "Activité : " + encodeURIComponent(projet) + "%0A" +
+    "Projet : " + encodeURIComponent(message);
+
+  window.open("https://wa.me/33751213721?text=" + texte, "_blank");
+});
+</script>
+
+</body>
+  </html>
+  
